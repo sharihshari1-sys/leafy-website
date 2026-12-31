@@ -19,10 +19,25 @@ function clean(d) {
   };
 }
 
+// Details for two projects that were saved without any. Matched by their first photo, and applied only
+// while the name is still "New project", so anything typed in the admin page always wins.
+const FILL = {
+  'photo-5tG0UPaOWNph': { name: 'Open Courtyard Dining & Kitchen', blurb: 'A dining and kitchen space planned together and opening to an outdoor area, making cooking, family meals and time outside feel connected.', pts: ['Dining and kitchen planned as one space.', 'Direct connection to an open outdoor area.', 'A layout suited to family meals and gatherings.'] },
+  'photo-rvegx49VjSEo': { name: 'The Quiet Retreat Bedroom', blurb: 'A bedroom designed as a calm, comfortable and personal space for rest at the end of the day.', pts: ['A restful bedroom atmosphere.', 'Planned around comfort and everyday use.', 'A calm, uncluttered design.'] },
+};
+function filled(d) {
+  for (const p of d?.projects || []) {
+    if (p.name !== 'New project') continue;
+    const id = Object.keys(FILL).find((k) => p.imgs?.[0]?.includes(k));
+    if (id) Object.assign(p, FILL[id]);
+  }
+  return d;
+}
+
 export async function GET(request) {
   const admin = request.headers.has('x-admin-password');
   if (admin && !(await authorised(request))) return Response.json({ error: 'password' }, { status: 401 });
-  const data = await load((await versions()).at(-1));
+  const data = filled(await load((await versions()).at(-1)));
   return Response.json({ data }, { headers: { 'Cache-Control': admin ? 'no-store' : 'public, max-age=0, s-maxage=60' } });
 }
 
