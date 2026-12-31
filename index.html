@@ -9,7 +9,13 @@
 <meta property="og:site_name" content="It's Leafy">
 <meta property="og:title" content="It's Leafy | Interior Design &amp; 3D Visualization in Kerala">
 <meta property="og:description" content="Interior design and 3D visualization studio in Kerala: bedroom, café and commercial interiors, 360° room views and online design tools.">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://leafy-website-tawny.vercel.app/">
+<meta property="og:image" content="https://leafy-website-tawny.vercel.app/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://leafy-website-tawny.vercel.app/og.jpg">
+<link rel="canonical" href="https://leafy-website-tawny.vercel.app/">
 <meta name="twitter:title" content="It's Leafy | Interior Design &amp; 3D Visualization in Kerala">
 <meta name="twitter:description" content="Interior design and 3D visualization studio in Kerala: bedroom, café and commercial interiors, 360° room views and online design tools.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -755,7 +761,7 @@ dialog#villaDlg{max-width:min(960px,calc(100vw - 24px));padding:0}
           <p class="gs-eyebrow">Guided Start</p>
           <h3 class="gs-title">Tell us about your space, step by step</h3>
           <p class="gs-lead">Six short steps. Skip anything you are unsure about. At the end you get a written design brief to carry into the other AI Studio tools or your enquiry.</p>
-          <p class="gs-status" id="gs-status"><b>How this works:</b> your answers and files stay in this browser tab. Nothing is uploaded, saved or sent anywhere until you press Send inside WhatsApp, and the brief is put together from your answers, not by AI.</p>
+          <p class="gs-status" id="gs-status"><b>How this works:</b> your answers and files stay in this browser tab. Nothing is uploaded, saved or sent until you press Send on WhatsApp, which also saves a copy of the enquiry for our studio, and the brief is put together from your answers, not by AI.</p>
         </div>
 
         <nav class="gs-prog" aria-label="Guided Start progress"><ol id="gs-prog"></ol><div class="gs-bar" aria-hidden="true"><i id="gs-barfill"></i></div><p class="gs-count" id="gs-count" aria-live="polite"></p></nav>
@@ -1049,6 +1055,11 @@ dialog#villaDlg{max-width:min(960px,calc(100vw - 24px));padding:0}
   </div>
 </div></section>
 
+<section id="process"><div class="w">
+<div class="head"><div><p class="cap">How we work</p><h2>From first talk to final design</h2></div></div>
+<ol class="steps"><li><span>01</span><h3>A conversation</h3><p>We talk about your space, how you live or work in it, and what you would like to change.</p></li><li><span>02</span><h3>Planned in layers</h3><p>Light first, then material, then the things you own and love.</p></li><li><span>03</span><h3>See it in 3D</h3><p>We show you the design as 3D renders and a 360° room view.</p></li><li><span>04</span><h3>Refine and decide</h3><p>Ask for changes and settle the design before anything is built.</p></li></ol>
+</div></section>
+
 <section id="about" style="border-top:1px solid var(--line)"><div class="w">
   <div class="about">
     <div><p class="cap">About</p><h2 style="font-size:clamp(2.1rem,4.6vw,3.6rem);margin-top:.6rem">Your vision. Our expertise.</h2></div>
@@ -1097,7 +1108,8 @@ dialog#villaDlg{max-width:min(960px,calc(100vw - 24px));padding:0}
     </form>
     <div>
       <div class="field"><label for="sum">Your enquiry summary</label><textarea id="sum" readonly style="min-height:320px;font-size:.9rem"></textarea></div>
-      <div class="row"><a class="btn solid" id="wa" href="https://wa.me/918848873460" target="_blank" rel="noopener">Send on WhatsApp</a><button class="btn" id="copy" type="button">Copy summary</button></div>
+      <div class="row"><a class="btn solid" id="wa" href="https://wa.me/918848873460" target="_blank" rel="noopener">Send on WhatsApp</a><a class="btn" id="callUs" href="tel:+918848873460">Call us</a><button class="btn" id="copy" type="button">Copy summary</button></div>
+      <p class="note">When you press Send on WhatsApp, a copy of this enquiry is also saved privately for our studio so that we can follow up.</p>
       <p class="note" id="waNote">This opens WhatsApp with your enquiry already written. Nothing is sent until you press Send inside WhatsApp.</p>
       <p class="note" id="copyNote" aria-live="polite"></p>
     </div>
@@ -2649,6 +2661,44 @@ html body #studio .gs-chip:not([aria-checked="true"]):not([aria-pressed="true"])
 /* iPhone: input-il thottaal page zoom aakaathirikkaan */
 @media (pointer:coarse){html body input,html body select,html body textarea,html body #studio input,html body #studio select,html body #studio textarea{font-size:16px}}
 </style>
+<style id="premium-v1">
+/* ===== Premium layer: ivory, deep green, champagne gold ===== */
+html{background:#F3EFE7}
+html body::after{background:radial-gradient(48vmax 48vmax at 0 8%,rgba(196,164,110,.30),transparent 70%),radial-gradient(52vmax 52vmax at 100% 45%,rgba(52,92,70,.20),transparent 70%),radial-gradient(44vmax 44vmax at 15% 100%,rgba(196,164,110,.20),transparent 70%),linear-gradient(180deg,#F6F2EA,#ECE6DA)}
+html body h1,html body h2{letter-spacing:-.005em;font-weight:500}
+html body .head h2{font-size:clamp(2.3rem,5.4vw,4rem)}
+html body .cap{letter-spacing:.3em;font-size:.72rem}
+html body .head .cap::before{content:"";display:inline-block;width:34px;height:1px;background:#B08D57;margin-right:.8rem;vertical-align:middle}
+html body .btn{text-transform:uppercase;letter-spacing:.16em;font-size:.74rem;font-weight:500;border-radius:2px;min-height:48px;padding-inline:1.6rem;display:inline-flex;align-items:center;justify-content:center}
+html body .btn.solid{background:#1F3329;border-color:#1F3329;color:#EBD9B4;box-shadow:0 10px 26px rgba(31,51,41,.22)}
+html body .btn.solid:hover,html body .btn:hover{background:#B8975F;border-color:#B8975F;color:#14211A}
+html body #studio .btn.solid,html body .stage .btn.solid,html body #villa .btn.solid{background:#C9AE7C;border-color:#C9AE7C;color:#14211A}
+html body .chip{border-radius:2px;letter-spacing:.06em}
+html body .card .fig,html body .svc>div,html body .tour,html body .ba,html body .stats .w>div,html body .faq details,html body .vals>div,html body .dlg,html body dialog#dlg,html body .studio,html body #studio .gs{border-radius:6px}
+html body .card .fig{border:1px solid rgba(176,141,87,.45);padding:0}
+html body .card .fig img{transition:transform .9s cubic-bezier(.22,.8,.24,1)}
+@media (hover:hover){html body .card:hover .fig img{transform:scale(1.05)}}
+html body .card h3{font-size:1.7rem}
+html body .svc>div,html body .vals>div{border-top:1px solid #B08D57}
+html body input,html body select,html body textarea{border-radius:4px}
+html body #studio,html body footer.foot{background:linear-gradient(160deg,rgba(17,31,24,.96),rgba(30,52,40,.92));border-block:1px solid rgba(201,174,124,.45)}
+html body .talktog,html body .wafab{background:rgba(22,38,30,.92);border-color:rgba(201,174,124,.65)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.6rem}
+.steps li{padding:1.8rem 1.4rem;background:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.8);border-top:1px solid #B08D57;border-radius:6px;box-shadow:0 14px 34px rgba(38,53,46,.09)}
+.steps span{font-family:var(--f-d);font-size:2.4rem;color:#8A6A38;line-height:1}
+.steps h3{margin:.8rem 0 .5rem;font-size:1.45rem}
+.steps p{color:#4F4C45}
+</style>
+<script>
+/* keep a private copy of each enquiry for the studio */
+document.getElementById('wa').addEventListener('click',function(e){
+  setTimeout(function(){
+    if(e.defaultPrevented)return;
+    var body=JSON.stringify({phone:document.getElementById('f-phone').value,summary:document.getElementById('sum').value});
+    fetch('/api/enquiry',{method:'POST',body:body,keepalive:true}).catch(function(){});
+  },0);
+});
+</script>
 <script>
 function applyInSite(D){
   function img(src,alt,css){var i=new Image();i.src=src;i.alt=alt;i.style.cssText=css;return i}

@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /admin.html
+Disallow: /api/enquiry
+Sitemap: https://leafy-website-tawny.vercel.app/sitemap.xml

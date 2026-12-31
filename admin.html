@@ -25,6 +25,7 @@ summary{cursor:pointer;font-weight:600}
 <p>Log in, add photos, then press <b>Save to website</b>. Visitors see the change in about a minute.</p>
 <form class="box" id="login"><label for="pw"><b>Admin password</b></label><input type="password" id="pw" autocomplete="current-password" style="width:100%;padding:.55rem;border-radius:10px"><button class="solid">Log in</button></form>
 <p id="msg" role="status"></p>
+<div id="inbox" class="box" hidden><b>Enquiries</b> <button type="button" id="refresh">Show latest</button><div id="enquiries"></div></div>
 <div id="editor" hidden>
 <h2>Projects</h2><div id="projects"></div><button type="button" id="add">+ New project</button>
 <h2 style="margin-top:2rem">Other sections</h2><div id="sections"></div>
@@ -84,6 +85,7 @@ function drawProjects(openIndex){
       field(p,'name','Project name'),
       el('div',{className:'row'},[field(p,'cat','Type','cat'),field(p,'loc','Location'),field(p,'area','Area (sq ft)','number'),field(p,'year','Year')]),
       field(p,'blurb','Short description','area'),field(p,'pts','Highlights (one per line)','area'),
+      el('button',{type:'button',textContent:'Move to top',disabled:n===0,onclick:function(){move(0)}}),
       el('button',{type:'button',textContent:'Move up',disabled:n===0,onclick:function(){move(n-1)}}),
       el('button',{type:'button',textContent:'Move down',disabled:n===D.projects.length-1,onclick:function(){move(n+1)}}),del]));
   });
@@ -99,10 +101,20 @@ function drawSections(){
 }
 $('login').onsubmit=async function(e){
   e.preventDefault();pw=$('pw').value;$('msg').textContent='Checking...';
-  try{var j=await api('/api/content');D=j.data||await starter();$('login').hidden=true;$('msg').textContent='';$('editor').hidden=$('bar').hidden=false;drawProjects();drawSections();$('size').textContent=''}
+  try{var j=await api('/api/content');D=j.data||await starter();$('login').hidden=true;$('msg').textContent='';$('editor').hidden=$('bar').hidden=$('inbox').hidden=false;drawProjects();drawSections();$('size').textContent=''}
   catch(x){$('msg').textContent=x.message}
 };
-$('add').onclick=function(){D.projects.push(blank());drawProjects(D.projects.length-1);changed()};
+async function showEnquiries(){
+  var box=$('enquiries');box.textContent='Loading...';
+  try{var j=await api('/api/enquiry');box.textContent=j.items.length?'':'No enquiries yet.';
+    j.items.forEach(function(q){
+      var del=el('button',{type:'button',textContent:'Delete',onclick:async function(){if(!del.dataset.sure){del.dataset.sure=1;del.textContent='Press again to delete';return}
+        try{await api('/api/enquiry',{method:'DELETE',body:JSON.stringify({url:q.url})});showEnquiries()}catch(x){del.textContent=x.message}}});
+      box.append(el('details',{className:'proj'},[el('summary',{textContent:new Date(q.time).toLocaleString('en-IN')}),el('pre',{textContent:q.text,style:'white-space:pre-wrap;font:inherit'}),del]))});
+  }catch(x){box.textContent=x.message}
+}
+$('refresh').onclick=showEnquiries;
+$('add').onclick=function(){D.projects.unshift(blank());drawProjects(0);changed()};
 
 $('save').onclick=async function(){
   $('save').disabled=true;$('size').textContent='Saving...';
