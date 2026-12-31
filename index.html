@@ -2769,6 +2769,60 @@ html body .talktog,html body .wafab{background-image:radial-gradient(120% 55% at
 html body .chip:active,html body .btn:active,html body #studio .gs-chip:active,html body .tabs button:active,html body nav.main a:active,html body .wafab:active,html body .talktog:active{transform:scale(1.1,.88)}
 @media (prefers-reduced-motion:reduce){html body .chip,html body .btn,html body .gs-chip,html body .tabs button{animation:none!important;transform:none!important}}
 </style>
+<style id="show-v1">
+/* ===== Project photo banner and gentle reveal ===== */
+#villa.showreel .vh-img{overflow:hidden}
+#villa.showreel .slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.001);transition:opacity 1.6s ease,transform 7s ease-out}
+#villa.showreel .slide.on{opacity:1;transform:scale(1.08)}
+#villa.showreel .vh-img::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(10,18,13,.82),rgba(10,18,13,.38) 45%,rgba(10,18,13,.05) 75%),linear-gradient(0deg,rgba(10,18,13,.65),transparent 32%)}
+#villa.showreel .vh-note{display:none}
+.reel{position:absolute;right:clamp(16px,4vw,56px);bottom:96px;z-index:3;display:flex;flex-direction:column;align-items:flex-end;gap:.7rem;max-width:calc(100% - 32px)}
+.reel .name{font:500 .78rem/1.4 var(--f-b);letter-spacing:.2em;text-transform:uppercase;color:#F4EEE1;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:.6rem 1.2rem;cursor:pointer;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);text-align:right}
+.reel .dots{display:flex;gap:2px}
+.reel .dots button{width:36px;height:28px;border:0;background:transparent;padding:0;cursor:pointer}
+.reel .dots button::before{content:"";display:block;height:2px;background:rgba(255,255,255,.4)}
+.reel .dots button[aria-current="true"]::before{background:#D9BD85;height:3px}
+@media (max-width:820px){.reel{position:static;align-items:flex-start;padding:.6rem 22px 0;background:#141a15}
+  #villa.showreel .vh-img::after{background:linear-gradient(0deg,rgba(20,26,21,.7),transparent 35%)}}
+.rise{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.22,.8,.24,1)}
+.rise.seen{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){#villa.showreel .slide{transition:none}#villa.showreel .slide.on{transform:none}.rise{opacity:1;transform:none}}
+</style>
+<script>
+/* banner made from the studio's own project photos; a Top banner set in the admin page takes priority */
+function leafyShow(D){
+  var list=(D.projects||[]).filter(function(p){return p.imgs&&p.imgs[0]&&p.name!=='New project'});
+  if((D.hero&&D.hero[0])||!list.length)return;
+  /* prefer wide photos */
+  Promise.all(list.map(function(p){return new Promise(function(ok){var i=new Image();i.onload=function(){ok({p:p,wide:i.naturalWidth/i.naturalHeight})};i.onerror=function(){ok(null)};i.src=p.imgs[0]})})).then(function(all){
+    var pick=all.filter(function(x){return x&&x.wide>=1.2}).concat(all.filter(function(x){return x&&x.wide<1.2})).slice(0,5);
+    if(!pick.length)return;
+    var villa=document.getElementById('villa'),box=document.getElementById('vhImg');
+    if(getComputedStyle(box).position==='static')box.style.position='relative';
+    box.textContent='';villa.classList.add('showreel');box.setAttribute('aria-label','Photos of studio projects');
+    var slides=pick.map(function(x){var i=new Image();i.className='slide';i.src=x.p.imgs[0];i.alt=x.p.name;box.append(i);return i});
+    var reel=document.createElement('div');reel.className='reel';
+    var name=document.createElement('button');name.type='button';name.className='name';
+    var dots=document.createElement('div');dots.className='dots';
+    reel.append(name,dots);box.after(reel);
+    var n=0,timer;
+    function show(k){n=k;slides.forEach(function(s,i){s.classList.toggle('on',i===k)});name.textContent=pick[k].p.name+' \u2192';
+      Array.from(dots.children).forEach(function(d,i){d.setAttribute('aria-current',String(i===k))})}
+    function play(){clearInterval(timer);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)timer=setInterval(function(){show((n+1)%pick.length)},5500)}
+    pick.forEach(function(x,i){var d=document.createElement('button');d.type='button';d.setAttribute('aria-label','Show '+x.p.name);d.onclick=function(){show(i);play()};dots.append(d)});
+    name.onclick=function(){var t=pick[n].p.name,q=P.filter(function(p){return p.name===t})[0];if(q)openProj(q)};
+    show(0);play();
+    var cap=villa.querySelector('.vh-copy>.cap');if(cap)cap.textContent='Interior design and 3D visualization';
+    var go=document.getElementById('vhGo');if(go){var g=go.cloneNode(true);g.textContent='Start your project \u2192';g.onclick=function(){document.getElementById('contact').scrollIntoView({behavior:'smooth'})};go.replaceWith(g)}
+  });
+}
+/* sections drift into view once */
+function leafyReveal(){
+  if(!window.IntersectionObserver)return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('section .head,.svc>div,.steps li,.vals>div').forEach(function(el){if(el.getBoundingClientRect().top>innerHeight){el.classList.add('rise');io.observe(el)}});
+}
+</script>
 <script>
 function applyInSite(D){
   function img(src,alt,css){var i=new Image();i.src=src;i.alt=alt;i.style.cssText=css;return i}
@@ -2790,5 +2844,5 @@ function applyInSite(D){
   document.querySelectorAll('#services .svc>div').forEach(function(c,i){if(D.services[i]&&D.services[i][0])c.prepend(img(D.services[i][0],'','width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin-bottom:1rem;display:block'))});
   if(D.about[0])document.querySelector('#about .about').after(img(D.about[0],'Our studio work','width:100%;max-height:460px;object-fit:cover;border-radius:18px;margin-top:2.5rem;display:block'));
 }
-fetch('/api/content').then(function(r){return r.json()}).then(function(j){if(j.data)applyInSite(j.data)}).catch(function(){});
+fetch('/api/content').then(function(r){return r.json()}).then(function(j){if(j.data){applyInSite(j.data);leafyShow(j.data)}leafyReveal()}).catch(function(){leafyReveal()});
 </script>
