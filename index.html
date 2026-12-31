@@ -2725,6 +2725,50 @@ html body #studio,html body footer.foot{background:linear-gradient(150deg,rgba(2
 html body input,html body select,html body textarea{border-radius:12px}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){html body .svc>div,html body .steps li,html body #enq,html body #enq+div,html body header.top{background:rgba(250,247,240,.94)}}
 </style>
+<style id="liquid-v1">
+/* ===== Liquid glass switches: remove this <style> block to go back ===== */
+html body .chip,html body .btn,html body #studio .gs-chip,html body nav.main a,html body .talktog,html body .wafab{
+  transition:transform .45s cubic-bezier(.34,1.8,.5,1),box-shadow .3s ease,background-color .3s ease;-webkit-tap-highlight-color:transparent}
+/* empty glass */
+html body .chip,html body .btn:not(.solid),html body #studio .gs-chip,html body #studio .chip,html body #studio .btn:not(.solid){
+  border-radius:999px;border:1px solid rgba(255,255,255,.75);
+  background-image:radial-gradient(120% 55% at 50% -8%,rgba(255,255,255,.95),rgba(255,255,255,0) 62%),linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04) 55%,rgba(130,190,175,.30));
+  box-shadow:inset 0 1px 1px #fff,inset 0 -7px 12px rgba(72,135,115,.22),inset 6px 0 10px -6px rgba(255,255,255,.9),inset -6px 0 10px -6px rgba(255,255,255,.7),0 8px 18px rgba(31,51,41,.18)}
+html body #studio .chip,html body #studio .btn:not(.solid),html body .stage .chip,html body #villa .btn:not(.solid){
+  background-image:radial-gradient(120% 55% at 50% -8%,rgba(255,255,255,.42),rgba(255,255,255,0) 62%),linear-gradient(180deg,rgba(255,255,255,.04),rgba(150,215,195,.22));
+  border-color:rgba(255,255,255,.38);box-shadow:inset 0 1px 1px rgba(255,255,255,.6),inset 0 -7px 12px rgba(150,215,195,.22),0 8px 18px rgba(0,0,0,.3)}
+/* switched on: filled with water */
+html body .chip[aria-pressed="true"],html body .chip[aria-selected="true"],html body #studio .gs-chip[aria-checked="true"],html body .btn.solid,html body #studio .btn.solid,html body #villa .btn.solid,
+html body .tabs button[aria-selected="true"]{
+  color:#fff;border:1px solid rgba(255,255,255,.7);
+  background-color:#2F6F5C;
+  background-image:
+    radial-gradient(120% 50% at 50% -6%,rgba(255,255,255,.7),rgba(255,255,255,0) 60%),
+    radial-gradient(60% 55% at 50% 0,rgba(214,245,232,.55) 98%,transparent 100%),
+    radial-gradient(60% 55% at 50% 0,rgba(214,245,232,.30) 98%,transparent 100%),
+    linear-gradient(180deg,#8CC4B0 0,#3F8A73 45%,#1F4F40 100%);
+  background-size:100% 100%,70px 60%,110px 72%,100% 100%;
+  background-repeat:no-repeat,repeat-x,repeat-x,no-repeat;
+  text-shadow:0 1px 2px rgba(0,0,0,.35);
+  box-shadow:inset 0 2px 2px rgba(255,255,255,.75),inset 0 -8px 14px rgba(8,36,28,.45),inset 0 -2px 2px rgba(190,240,222,.8),0 10px 22px rgba(31,80,64,.35);
+  animation:water 3.2s linear infinite}
+@keyframes water{from{background-position:0 0,0 0,0 0,0 0}to{background-position:0 0,140px 0,-110px 0,0 0}}
+html body .tabs button[aria-selected="true"]{border-radius:16px}
+html body .tabs button[aria-selected="true"] *{color:#fff}
+html body .tabs button{border-radius:16px;transition:transform .45s cubic-bezier(.34,1.8,.5,1)}
+/* top menu bubbles on wide screens */
+@media (min-width:821px){
+  html body nav.main{gap:.5rem}
+  html body nav.main a{padding:.4rem .85rem;border-radius:999px;border:1px solid transparent}
+  html body nav.main a:hover{border-color:rgba(255,255,255,.9);background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(140,196,176,.38));box-shadow:inset 0 1px 1px #fff,inset 0 -6px 10px rgba(72,135,115,.25),0 6px 14px rgba(31,51,41,.14)}
+}
+/* floating buttons: dark glass drops */
+html body .talktog,html body .wafab{background-image:radial-gradient(120% 55% at 50% -8%,rgba(255,255,255,.45),rgba(255,255,255,0) 60%);box-shadow:inset 0 1px 1px rgba(255,255,255,.55),inset 0 -8px 14px rgba(110,200,170,.3),0 10px 24px rgba(0,0,0,.28)}
+/* wobble like a water drop */
+@media (hover:hover){html body .chip:hover,html body .btn:hover,html body #studio .gs-chip:hover,html body nav.main a:hover,html body .wafab:hover,html body .talktog:hover{transform:translateY(-2px) scale(1.04)}}
+html body .chip:active,html body .btn:active,html body #studio .gs-chip:active,html body .tabs button:active,html body nav.main a:active,html body .wafab:active,html body .talktog:active{transform:scale(1.1,.88)}
+@media (prefers-reduced-motion:reduce){html body .chip,html body .btn,html body .gs-chip,html body .tabs button{animation:none!important;transform:none!important}}
+</style>
 <script>
 function applyInSite(D){
   function img(src,alt,css){var i=new Image();i.src=src;i.alt=alt;i.style.cssText=css;return i}
