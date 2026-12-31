@@ -2699,6 +2699,32 @@ document.getElementById('wa').addEventListener('click',function(e){
   },0);
 });
 </script>
+<style id="glass-v2">
+/* ===== Strong glass: remove this <style> block to go back ===== */
+html body::after{background:
+  radial-gradient(30vmax 30vmax at 10% 14%,rgba(198,160,92,.75),transparent 70%),
+  radial-gradient(36vmax 36vmax at 92% 30%,rgba(38,96,70,.62),transparent 70%),
+  radial-gradient(30vmax 30vmax at 30% 68%,rgba(92,140,108,.58),transparent 70%),
+  radial-gradient(30vmax 30vmax at 82% 86%,rgba(176,126,76,.52),transparent 70%),
+  radial-gradient(20vmax 20vmax at 55% 42%,rgba(214,184,124,.62),transparent 70%),
+  linear-gradient(160deg,#F4EFE4,#E3DDCF);animation:glassdrift 26s ease-in-out infinite alternate}
+@keyframes glassdrift{to{transform:translate3d(4vmax,-3vmax,0) scale(1.08)}}
+@media (prefers-reduced-motion:reduce){html body::after{animation:none}}
+html body .svc>div,html body .steps li,html body .stats .w>div,html body .faq details,html body .vals>div,html body .rev,html body .tour,html body .ba,html body .card .fig,html body #enq,html body #enq+div{
+  background:linear-gradient(135deg,rgba(255,255,255,.46),rgba(255,255,255,.10) 55%,rgba(255,255,255,.24));
+  -webkit-backdrop-filter:blur(22px) saturate(1.9);backdrop-filter:blur(22px) saturate(1.9);
+  border:1px solid rgba(255,255,255,.72);border-top-color:#fff;
+  box-shadow:inset 0 1px 0 #fff,inset 0 -18px 40px rgba(255,255,255,.16),0 22px 50px rgba(31,51,41,.17);border-radius:18px}
+html body #enq,html body #enq+div{padding:clamp(1rem,2.4vw,1.8rem);min-width:0}
+html body .steps li,html body .svc>div,html body .vals>div{border-top:2px solid rgba(176,141,87,.8)}
+html body header.top{background:linear-gradient(135deg,rgba(255,255,255,.62),rgba(250,247,240,.40));-webkit-backdrop-filter:blur(22px) saturate(1.9);backdrop-filter:blur(22px) saturate(1.9)}
+html body .btn:not(.solid),html body .chip{border-radius:999px;background:rgba(255,255,255,.34);border:1px solid rgba(255,255,255,.85);-webkit-backdrop-filter:blur(12px) saturate(1.6);backdrop-filter:blur(12px) saturate(1.6)}
+html body .btn.solid{border-radius:999px}
+html body #villa .btn:not(.solid),html body #studio .btn:not(.solid):not(:hover),html body #studio .chip:not([aria-pressed="true"]):not([aria-selected="true"]){background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.4)}
+html body #studio,html body footer.foot{background:linear-gradient(150deg,rgba(22,42,32,.84),rgba(40,70,52,.62));-webkit-backdrop-filter:blur(26px) saturate(1.7);backdrop-filter:blur(26px) saturate(1.7)}
+html body input,html body select,html body textarea{border-radius:12px}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){html body .svc>div,html body .steps li,html body #enq,html body #enq+div,html body header.top{background:rgba(250,247,240,.94)}}
+</style>
 <script>
 function applyInSite(D){
   function img(src,alt,css){var i=new Image();i.src=src;i.alt=alt;i.style.cssText=css;return i}
