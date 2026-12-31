@@ -1,3 +1,7 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>It's Leafy Interior Design Studio</title>
 <meta name="description" content="Interior design and 3D visualization studio in Kerala: bedroom, café and commercial interiors, 360° room views and online design tools.">
 <meta name="keywords" content="interior design Kerala, bedroom interior design, café interior design, commercial interiors Kerala, 3D visualization, interior designer Kerala">
@@ -2629,6 +2633,21 @@ html body #studio .gs-chip:not([aria-checked="true"]):not([aria-pressed="true"])
   html body header.top,html body .dlg,html body dialog#dlg{background:rgba(242,238,230,.97)}
   html body #studio,html body footer.foot,html body .talkbox{background:#26352E}
 }
+</style>
+<style id="devices-v1">
+/* phone and tablet fixes */
+@media (max-width:820px){
+  html body header.top nav.main{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 .5rem;overflow:visible;font-size:.82rem}
+  html body nav.main a{padding-block:.55rem}
+}
+@media (max-width:480px){
+  html body nav.main a span,html body nav.main a sup,html body nav.main a .pill{display:none}
+  html body .botwrap{width:56px}
+  html body .botwrap .bubble{font-size:.7rem;max-width:150px;padding:.4rem .55rem;line-height:1.35}
+}
+@media (max-width:350px){html body header.top nav.main{gap:0 .35rem;font-size:.72rem}}
+/* iPhone: input-il thottaal page zoom aakaathirikkaan */
+@media (pointer:coarse){html body input,html body select,html body textarea,html body #studio input,html body #studio select,html body #studio textarea{font-size:16px}}
 </style>
 <script>
 function applyInSite(D){
