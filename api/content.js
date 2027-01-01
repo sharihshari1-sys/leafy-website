@@ -7,6 +7,7 @@ const load = async (v) => (v ? (await fetch(v.url)).json() : null);
 
 const text = (v, max) => String(v ?? '').replace(/[<>]/g, '').slice(0, max);
 const urls = (v) => (Array.isArray(v) ? v : []).filter((u) => typeof u === 'string' && /^https:\/\/[a-z0-9]+\.public\.blob\.vercel-storage\.com\/images\/[\w.-]+$/i.test(u)).slice(0, 30);
+const count = (v, max) => Math.min(max, Math.max(0, Math.floor(+v || 0)));
 function clean(d) {
   return {
     projects: (d.projects || []).slice(0, 100).map((p) => ({
@@ -16,6 +17,8 @@ function clean(d) {
     })),
     hero: urls(d.hero), heroReal: !!d.heroReal, before: urls(d.before), after: urls(d.after),
     services: [0, 1, 2, 3].map((i) => urls(d.services?.[i])), about: urls(d.about),
+    years: count(d.years, 100), clients: count(d.clients, 100000),
+    reviews: (d.reviews || []).slice(0, 12).map((r) => ({ name: text(r.name, 60), place: text(r.place, 60), text: text(r.text, 400).trim() })).filter((r) => r.name.trim() && r.text),
   };
 }
 

@@ -2901,6 +2901,99 @@ function leafyFill(D){
   }
 }
 </script>
+<style id="extras-v1">
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1.2rem}
+.num,.rvw{background:linear-gradient(135deg,rgba(255,255,255,.62),rgba(255,255,255,.24));border:1px solid rgba(255,255,255,.85);border-top:2px solid rgba(176,141,87,.8);border-radius:18px;box-shadow:0 18px 40px rgba(31,51,41,.14);padding:1.6rem 1.2rem}
+.num{text-align:center}
+.num b{display:block;font:500 clamp(2.4rem,7vw,3.8rem)/1 var(--f-d);color:#1F3329}
+.num span{display:block;margin-top:.5rem;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:#6B5129}
+.msws{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:1.1rem}
+.msw{padding:0;border:1px solid rgba(255,255,255,.85);border-radius:18px;overflow:hidden;background:rgba(255,255,255,.4);cursor:pointer;box-shadow:0 14px 30px rgba(31,51,41,.16);text-align:left;font:inherit;color:#26352E}
+.msw i{display:block;aspect-ratio:1}
+.msw span{display:block;padding:.65rem .8rem;font-size:.85rem}
+#swd{border:1px solid rgba(255,255,255,.8);border-radius:22px;padding:0;width:min(92vw,520px);overflow:hidden;background:#F6F2EA;color:#26352E}
+#swd::backdrop{background:rgba(10,18,14,.7)}
+#swd i{display:block;aspect-ratio:4/3}
+#swd div{padding:1.1rem 1.3rem 1.4rem}
+.rvws{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.4rem}
+.rvw{margin:0}
+.rvw p{font:italic 1.25rem/1.55 var(--f-d)}
+.rvw footer{margin-top:1rem;font-size:.85rem;color:#6B5129}
+#lb img{cursor:zoom-in;transition:transform .25s ease}
+#lb img.zm{cursor:grab;touch-action:none;transition:none}
+</style>
+<script>
+function leafyExtras(D){
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e}
+  function section(id,cap,title,note){
+    var s=el('section');s.id=id;
+    var w=el('div','w'),h=el('div','head'),t=el('div');
+    t.append(el('p','cap',cap),el('h2','',title));h.append(t);if(note)h.append(el('p','',note));w.append(h);s.append(w);return{s:s,w:w};
+  }
+  var still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  /* numbers: counted from the site's own content; years and clients only if typed in admin */
+  var list=(D&&D.projects||[]).filter(function(p){return p.imgs&&p.imgs.length});
+  var nums=[[list.length,'Projects'],[list.reduce(function(n,p){return n+p.imgs.length},0),'Project photos'],[document.querySelectorAll('#studio .tabs button').length,'Design tools'],[D&&D.years,'Years of experience'],[D&&D.clients,'Clients served']].filter(function(n){return n[0]>0});
+  var services=document.getElementById('services');
+  if(services&&nums.length){
+    var a=section('numbers','In numbers','Our work so far'),g=el('div','nums');
+    nums.forEach(function(n){var c=el('div','num'),b=el('b','',String(n[0]));c.append(b,el('span','',n[1]));g.append(c);
+      if(still||!('IntersectionObserver' in window))return;
+      b.textContent='0';
+      var io=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io.disconnect();var t0=null;
+        requestAnimationFrame(function run(t){t0=t0||t;var k=Math.min(1,(t-t0)/1400);b.textContent=Math.round(n[0]*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(run)})},{threshold:.4});
+      io.observe(c);
+    });
+    a.w.append(g);services.before(a.s);
+  }
+
+  /* material palette: drawn with CSS, for inspiration */
+  var noise="url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")";
+  var mats=[
+    ['Teak wood','Warm and long lasting. Suits furniture, panelling and ceilings.','repeating-linear-gradient(92deg,rgba(60,30,10,.28) 0 2px,transparent 2px 9px,rgba(255,210,150,.16) 9px 11px,transparent 11px 23px),linear-gradient(100deg,#8a5528,#b0763f 45%,#7c4a22)'],
+    ['White marble','Bright and calm, for counters, tables and feature walls.','linear-gradient(118deg,transparent 46%,rgba(120,125,130,.45) 47%,transparent 49%),linear-gradient(64deg,transparent 62%,rgba(150,150,155,.35) 63%,transparent 66%),linear-gradient(135deg,#f6f4ef,#dfddd8)'],
+    ['Natural linen','Soft texture for sofas, curtains and bedding.','repeating-linear-gradient(0deg,rgba(255,255,255,.35) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(90,70,40,.18) 0 1px,transparent 1px 3px),linear-gradient(#d8c9ac,#cbbb9c)'],
+    ['Brushed brass','A small metal accent for handles, lights and frames.','repeating-linear-gradient(90deg,rgba(255,255,255,.22) 0 1px,transparent 1px 4px),linear-gradient(115deg,#8c6a2f,#e6c77f 38%,#a8833f 62%,#f0d99a)'],
+    ['Sage green','A restful wall and cabinet colour that works with wood.','linear-gradient(140deg,#a7b89e,#7f967a)'],
+    ['Terracotta','An earthy colour with a familiar Kerala warmth.','linear-gradient(140deg,#c9744c,#9f4f30)'],
+    ['Cane weave','Light and airy, for chairs, shutters and headboards.','repeating-linear-gradient(45deg,transparent 0 6px,rgba(90,55,20,.35) 6px 8px),repeating-linear-gradient(-45deg,transparent 0 6px,rgba(90,55,20,.35) 6px 8px),linear-gradient(#e0c391,#cfae78)'],
+    ['Grey stone','Cool and sturdy, for floors, entrances and outdoor areas.','radial-gradient(circle at 30% 30%,rgba(255,255,255,.22),transparent 40%),radial-gradient(circle at 70% 75%,rgba(0,0,0,.22),transparent 45%),linear-gradient(140deg,#8d8f8c,#656864)']];
+  var about=document.getElementById('about');
+  if(about){
+    var m=section('materials','Materials and colours','Touch a finish','Samples drawn on screen for ideas. Real colours and grain will differ.'),mg=el('div','msws');
+    var dlg=el('dialog');dlg.id='swd';var big=el('i'),box=el('div'),h=el('h3'),p=el('p'),x=el('button','chip','Close');x.type='button';x.style.marginTop='.9rem';box.append(h,p,x);dlg.append(big,box);document.body.append(dlg);
+    x.onclick=function(){dlg.close()};dlg.onclick=function(e){if(e.target===dlg)dlg.close()};
+    mats.forEach(function(v){var bg=noise+','+v[2],b=el('button','msw'),i=el('i');b.type='button';i.style.background=bg;b.append(i,el('span','',v[0]));
+      b.onclick=function(){big.style.background=bg;h.textContent=v[0];p.textContent=v[1];dlg.showModal()};mg.append(b)});
+    m.w.append(mg);about.before(m.s);
+  }
+
+  /* reviews: only what the owner typed in admin */
+  var faq=document.getElementById('faq'),rv=(D&&D.reviews)||[];
+  if(faq&&rv.length){
+    var r=section('reviews','Client reviews','What clients say'),rg=el('div','rvws');
+    rv.forEach(function(q){var c=el('blockquote','rvw');c.append(el('p','','“'+q.text+'”'),el('footer','',[q.name,q.place].filter(Boolean).join(' · ')));rg.append(c)});
+    r.w.append(rg);faq.before(r.s);
+  }
+
+  /* zoom in the full-screen photo view: tap to zoom, drag to move, tap again to reset */
+  var img=document.querySelector('#lb img');
+  if(img){
+    var z=false,dx=0,dy=0,start=null,moved=false;
+    function paint(){img.classList.toggle('zm',z);img.style.transform=z?'translate('+dx+'px,'+dy+'px) scale(2.5)':''}
+    function reset(){z=false;dx=dy=0;start=null;paint()}
+    new MutationObserver(reset).observe(img,{attributes:true,attributeFilter:['src']});
+    document.getElementById('lb').addEventListener('close',reset);
+    img.addEventListener('pointerdown',function(e){moved=false;start={x:e.clientX-dx,y:e.clientY-dy,px:e.clientX,py:e.clientY};if(z)img.setPointerCapture(e.pointerId)});
+    img.addEventListener('pointermove',function(e){if(!start)return;if(Math.hypot(e.clientX-start.px,e.clientY-start.py)>8)moved=true;if(z){var mx=img.offsetWidth*.75,my=img.offsetHeight*.75;dx=Math.max(-mx,Math.min(mx,e.clientX-start.x));dy=Math.max(-my,Math.min(my,e.clientY-start.y));paint()}});
+    img.addEventListener('pointerup',function(){start=null;if(moved)return;if(z)reset();else{z=true;paint()}});
+    img.addEventListener('pointercancel',function(){start=null});
+    img.addEventListener('dragstart',function(e){e.preventDefault()});
+    ['touchstart','touchend'].forEach(function(n){img.addEventListener(n,function(e){if(z)e.stopPropagation()},{passive:true})});
+  }
+}
+</script>
 <script>
 /* Stock photos (Unsplash, free licence) for decoration only. Never used in Projects or Gallery. */
 function leafyStock(){
@@ -2938,7 +3031,7 @@ function applyInSite(D){
   if(D.about[0])document.querySelector('#about .about').after(img(D.about[0],'Our studio work','width:100%;max-height:460px;object-fit:cover;border-radius:18px;margin-top:2.5rem;display:block'));
 }
 leafyStock();
-fetch('/api/content').then(function(r){return r.json()}).then(function(j){if(j.data){applyInSite(j.data);leafyShow(j.data);leafyFill(j.data)}leafyReveal()}).catch(function(){leafyReveal()});
+fetch('/api/content').then(function(r){return r.json()}).then(function(j){if(j.data){applyInSite(j.data);leafyShow(j.data);leafyFill(j.data)}leafyExtras(j.data);leafyReveal()}).catch(function(){leafyExtras(null);leafyReveal()});
 </script>
 <script id="magnet-v1">
 /* ===== Magnetic motion. Delete this script block to undo. ===== */
@@ -2947,7 +3040,7 @@ fetch('/api/content').then(function(r){return r.json()}).then(function(j){if(j.d
   /* [selector, most pixels moved, reach around the element, slides in when first seen] */
   var KINDS=[
     ['.btn,.chip,.gs-chip,.talktog,.wafab,nav.main a,.tabs button',12,60,false],
-    ['.card,.svc>div,.steps li,.vals>div,.stats .w>div,.faq details,.strip button,.stk',10,30,true]];
+    ['.card,.svc>div,.steps li,.vals>div,.stats .w>div,.faq details,.strip button,.stk,.num,.msw,.rvw',10,30,true]];
   var items=[],seen=new WeakSet(),running=false,px=null,py=null;
   function wake(){if(!running){running=true;requestAnimationFrame(step)}}
   function step(){

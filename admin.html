@@ -90,6 +90,23 @@ function drawProjects(openIndex){
       el('button',{type:'button',textContent:'Move down',disabled:n===D.projects.length-1,onclick:function(){move(n+1)}}),del]));
   });
 }
+function drawExtras(){
+  D.reviews=D.reviews||[];
+  var box=$('sections');
+  function num(key,text){var i=el('input',{type:'number',min:0,value:D[key]||''});i.oninput=function(){D[key]=+i.value||0;changed()};return el('div',{},[el('label',{},[text,i])])}
+  box.append(el('div',{className:'box'},[el('b',{textContent:'Numbers'}),el('div',{textContent:'Shown with the project count. Type true figures, or leave empty to hide.'}),el('div',{className:'row'},[num('years','Years of experience'),num('clients','Clients served')])]));
+  var wrap=el('div',{className:'box'});box.append(wrap);
+  function draw(){
+    wrap.textContent='';
+    wrap.append(el('b',{textContent:'Client reviews'}),el('div',{textContent:'Only add what a real client said, with their permission. The section stays hidden until there is one.'}));
+    D.reviews.forEach(function(r,n){
+      function f(key,text,tag){var i=el(tag||'input',tag?{}:{type:'text'});i.value=r[key]||'';i.oninput=function(){r[key]=i.value;changed()};return el('div',{},[el('label',{},[text,i])])}
+      wrap.append(el('div',{className:'proj'},[f('name','Client name'),f('place','Place'),f('text','What they said','textarea'),el('button',{type:'button',textContent:'Delete review',onclick:function(){D.reviews.splice(n,1);draw();changed()}})]));
+    });
+    wrap.append(el('button',{type:'button',textContent:'+ Add review',onclick:function(){D.reviews.push({name:'',place:'',text:''});draw();changed()}}));
+  }
+  draw();
+}
 function drawSections(){
   var box=$('sections');box.textContent='';
   function sec(t,help,kids){box.append(el('div',{className:'box'},[el('b',{textContent:t}),el('div',{textContent:help})].concat(kids)))}
@@ -101,7 +118,7 @@ function drawSections(){
 }
 $('login').onsubmit=async function(e){
   e.preventDefault();pw=$('pw').value;$('msg').textContent='Checking...';
-  try{var j=await api('/api/content');D=j.data||await starter();$('login').hidden=true;$('msg').textContent='';$('editor').hidden=$('bar').hidden=$('inbox').hidden=false;drawProjects();drawSections();$('size').textContent=''}
+  try{var j=await api('/api/content');D=j.data||await starter();$('login').hidden=true;$('msg').textContent='';$('editor').hidden=$('bar').hidden=$('inbox').hidden=false;drawProjects();drawSections();drawExtras();$('size').textContent=''}
   catch(x){$('msg').textContent=x.message}
 };
 async function showEnquiries(){
