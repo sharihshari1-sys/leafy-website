@@ -2823,7 +2823,74 @@ function leafyReveal(){
   document.querySelectorAll('section .head,.svc>div,.steps li,.vals>div').forEach(function(el){if(el.getBoundingClientRect().top>innerHeight){el.classList.add('rise');io.observe(el)}});
 }
 </script>
+<style id="stock-v1">
+.stk{margin:0 0 1.6rem;position:relative}
+.stk img{width:100%;height:100%;object-fit:cover;display:block;border-radius:16px;box-shadow:0 16px 36px rgba(31,51,41,.2)}
+.stk.wide{aspect-ratio:21/8}
+@media (max-width:640px){.stk.wide{aspect-ratio:16/10}}
+.steps .stk{aspect-ratio:4/3;margin-bottom:1rem}
+.stk figcaption{position:absolute;right:8px;bottom:8px;padding:.2rem .55rem;border-radius:999px;background:rgba(17,31,24,.62);color:#fff;font:500 .65rem/1.4 var(--f-b);letter-spacing:.05em}
+</style>
+<style id="fill-v1">
+.strip{display:flex;gap:1.2rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.4rem max(22px,calc((100vw - 1036px)/2)) 1.6rem;scrollbar-width:thin}
+.strip button{flex:0 0 clamp(240px,32vw,420px);scroll-snap-align:center;position:relative;padding:0;border:1px solid rgba(255,255,255,.8);border-radius:18px;overflow:hidden;cursor:pointer;background:rgba(255,255,255,.3);aspect-ratio:4/3;box-shadow:0 18px 40px rgba(31,51,41,.2)}
+.strip img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s ease}
+@media (hover:hover){.strip button:hover img{transform:scale(1.06)}}
+.strip span{position:absolute;left:10px;right:10px;bottom:10px;padding:.5rem .8rem;border-radius:999px;font:500 .72rem/1.4 var(--f-b);letter-spacing:.14em;text-transform:uppercase;color:#fff;background:rgba(17,31,24,.55);border:1px solid rgba(255,255,255,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style>
 <script>
+/* places with no photo of their own borrow from the studio's projects; admin uploads always win */
+function leafyFill(D){
+  var list=(D.projects||[]).filter(function(p){return p.imgs&&p.imgs[0]&&p.name!=='New project'});
+  if(!list.length)return;
+  var used={};
+  function take(test){
+    var p=list.filter(function(x){return !used[x.name]&&test(x)})[0]||list.filter(function(x){return !used[x.name]})[0]||list[0];
+    used[p.name]=1;return p;
+  }
+  function pic(p,css){var i=new Image();i.loading='lazy';i.decoding='async';i.src=p.imgs[p.imgs.length>1?1:0];i.alt=p.name;i.style.cssText=css;return i}
+  var wants=[
+    function(p){return p.cat==='Residential'&&/bedroom|suite|retreat/i.test(p.name)},
+    function(p){return /caf|coffee/i.test(p.name)},
+    function(p){return /pavilion|greens|exterior/i.test(p.name)},
+    function(p){return /dining|library|executive/i.test(p.name)}];
+  document.querySelectorAll('#services .svc>div').forEach(function(c,i){
+    if(D.services&&D.services[i]&&D.services[i][0])return;
+    c.prepend(pic(take(wants[i]),'width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin-bottom:1rem;display:block'));
+  });
+  var about=document.querySelector('#about .about');
+  if(about&&!(D.about&&D.about[0]))about.after(pic(take(function(p){return /a-frame|pavilion|greens/i.test(p.name)}),'width:100%;aspect-ratio:21/9;min-height:220px;object-fit:cover;border-radius:18px;margin-top:2.5rem;display:block'));
+  var process=document.getElementById('process');
+  if(process&&list.length>3){
+    var sec=document.createElement('section');sec.id='gallery';sec.style.paddingInline='0';
+    sec.innerHTML='<div class="w"><div class="head"><div><p class="cap">Gallery</p><h2>A closer look</h2></div><p>Swipe across and tap a picture to open the project.</p></div></div><div class="strip"></div>';
+    list.forEach(function(p){
+      var b=document.createElement('button');b.type='button';
+      var t=document.createElement('span');t.textContent=p.name;
+      b.append(pic(p,''),t);
+      b.onclick=function(){var q=P.filter(function(x){return x.name===p.name})[0];if(q)openProj(q)};
+      sec.querySelector('.strip').append(b);
+    });
+    process.before(sec);
+  }
+}
+</script>
+<script>
+/* Stock photos (Unsplash, free licence) for decoration only. Never used in Projects or Gallery. */
+function leafyStock(){
+  function fig(id,alt,cls){
+    var f=document.createElement('figure');f.className='stk '+(cls||'');
+    var i=new Image();i.loading='lazy';i.decoding='async';i.alt=alt;i.onerror=function(){f.remove()};
+    i.src='https://images.unsplash.com/photo-'+id+'?auto=format&fit=crop&w=1200&q=70';
+    var c=document.createElement('figcaption');c.textContent='Illustrative photo';
+    f.append(i,c);return f;
+  }
+  var steps=[['1542621334-a254cf47733d','Pencil on paper'],['1721244653652-268631ec049a','Architectural drawings'],['1779031242515-205111711b23','Carpenter at work'],['1758915753451-b478b4e6f920','Finished living room']];
+  document.querySelectorAll('#process .steps li').forEach(function(li,n){if(steps[n])li.prepend(fig(steps[n][0],steps[n][1]))});
+  [['studio','1762146828422-50a8bd416d3c','Design drawings'],['faq','1759269106058-a52e5ac35e01','Table with chairs and flowers'],['contact','1772797583328-f83bc3f94f80','Living room with wooden accents']].forEach(function(x){
+    var h=document.querySelector('#'+x[0]+' .head');if(h)h.after(fig(x[1],x[2],'wide'));
+  });
+}
 function applyInSite(D){
   function img(src,alt,css){var i=new Image();i.src=src;i.alt=alt;i.style.cssText=css;return i}
   var full='width:100%;height:100%;object-fit:cover;display:block';
@@ -2844,5 +2911,6 @@ function applyInSite(D){
   document.querySelectorAll('#services .svc>div').forEach(function(c,i){if(D.services[i]&&D.services[i][0])c.prepend(img(D.services[i][0],'','width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin-bottom:1rem;display:block'))});
   if(D.about[0])document.querySelector('#about .about').after(img(D.about[0],'Our studio work','width:100%;max-height:460px;object-fit:cover;border-radius:18px;margin-top:2.5rem;display:block'));
 }
-fetch('/api/content').then(function(r){return r.json()}).then(function(j){if(j.data){applyInSite(j.data);leafyShow(j.data)}leafyReveal()}).catch(function(){leafyReveal()});
+leafyStock();
+fetch('/api/content').then(function(r){return r.json()}).then(function(j){if(j.data){applyInSite(j.data);leafyShow(j.data);leafyFill(j.data)}leafyReveal()}).catch(function(){leafyReveal()});
 </script>
