@@ -2769,6 +2769,32 @@ html body .talktog,html body .wafab{background-image:radial-gradient(120% 55% at
 html body .chip:active,html body .btn:active,html body #studio .gs-chip:active,html body .tabs button:active,html body nav.main a:active,html body .wafab:active,html body .talktog:active{transform:scale(1.1,.88)}
 @media (prefers-reduced-motion:reduce){html body .chip,html body .btn,html body .gs-chip,html body .tabs button{animation:none!important;transform:none!important}}
 </style>
+<style id="clearglass-v1">
+/* ===== Clear glass buttons, no water. Delete this block to bring the water back. ===== */
+html body .chip,html body .btn,html body #studio .chip,html body #studio .gs-chip,html body #studio .btn,html body #villa .btn,html body .stage .chip,html body .tabs button,html body .talktog,html body .wafab{animation:none!important;text-shadow:none!important}
+/* normal: clear glass */
+html body .chip,html body .btn:not(.solid),html body #studio .gs-chip{
+  background-color:rgba(255,255,255,.22);
+  background-image:linear-gradient(135deg,rgba(255,255,255,.75) 0,rgba(255,255,255,.18) 38%,rgba(255,255,255,.04) 62%,rgba(255,255,255,.42) 100%);
+  border:1px solid rgba(255,255,255,.9);
+  -webkit-backdrop-filter:blur(14px) saturate(1.8);backdrop-filter:blur(14px) saturate(1.8);
+  box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(255,255,255,.6),0 0 0 1px rgba(38,53,46,.08),0 8px 20px rgba(31,51,41,.14)}
+/* on dark areas */
+html body #studio .chip,html body #studio .btn:not(.solid),html body .stage .chip,html body .stage .btn:not(.solid),html body #villa .btn:not(.solid){
+  background-color:rgba(255,255,255,.1);
+  background-image:linear-gradient(135deg,rgba(255,255,255,.3) 0,rgba(255,255,255,.06) 40%,rgba(255,255,255,.02) 65%,rgba(255,255,255,.18) 100%);
+  border-color:rgba(255,255,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 8px 20px rgba(0,0,0,.25)}
+/* selected and main buttons: tinted glass */
+html body .chip[aria-pressed="true"],html body .chip[aria-selected="true"],html body #studio .chip[aria-pressed="true"],html body #studio .chip[aria-selected="true"],html body #studio .gs-chip[aria-checked="true"],html body .btn.solid,html body #studio .btn.solid,html body #villa .btn.solid,html body .stage .btn.solid,html body .tabs button[aria-selected="true"]{
+  color:#fff;border:1px solid rgba(255,255,255,.75);
+  background-color:rgba(31,79,64,.82);
+  background-image:linear-gradient(135deg,rgba(255,255,255,.42) 0,rgba(255,255,255,.1) 36%,rgba(255,255,255,0) 62%,rgba(255,255,255,.22) 100%);
+  background-size:100% 100%;background-position:0 0;
+  -webkit-backdrop-filter:blur(14px) saturate(1.8);backdrop-filter:blur(14px) saturate(1.8);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -1px 0 rgba(255,255,255,.3),0 10px 22px rgba(31,80,64,.28)}
+html body .talktog,html body .wafab{background-image:linear-gradient(135deg,rgba(255,255,255,.28),rgba(255,255,255,0) 45%,rgba(255,255,255,.14));box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 24px rgba(0,0,0,.25)}
+</style>
+
 <style id="show-v1">
 /* ===== Project photo banner and gentle reveal ===== */
 #villa.showreel .vh-img{overflow:hidden}
