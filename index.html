@@ -2914,3 +2914,63 @@ function applyInSite(D){
 leafyStock();
 fetch('/api/content').then(function(r){return r.json()}).then(function(j){if(j.data){applyInSite(j.data);leafyShow(j.data);leafyFill(j.data)}leafyReveal()}).catch(function(){leafyReveal()});
 </script>
+<script id="magnet-v1">
+/* ===== Magnetic motion. Delete this script block to undo. ===== */
+(function(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  /* [selector, most pixels moved, reach around the element, slides in when first seen] */
+  var KINDS=[
+    ['.btn,.chip,.gs-chip,.talktog,.wafab,nav.main a,.tabs button',12,60,false],
+    ['.card,.svc>div,.steps li,.vals>div,.stats .w>div,.faq details,.strip button,.stk',10,30,true]];
+  var items=[],seen=new WeakSet(),running=false,px=null,py=null;
+  function wake(){if(!running){running=true;requestAnimationFrame(step)}}
+  function step(){
+    var busy=false;
+    items.forEach(function(m){
+      if(!m.el.isConnected)return;
+      var tx=0,ty=0;
+      if(px!==null){
+        var r=m.el.getBoundingClientRect();
+        if(r.width&&r.bottom>0&&r.top<innerHeight){
+          var l=r.left-m.x,t=r.top-m.y;
+          var dx=px-(l+r.width/2),dy=py-(t+r.height/2);
+          var ox=Math.max(0,Math.abs(dx)-r.width/2),oy=Math.max(0,Math.abs(dy)-r.height/2),out=Math.hypot(ox,oy);
+          if(out<m.reach){var pull=(1-out/m.reach)*m.max;
+            tx=Math.max(-1,Math.min(1,dx/(r.width/2+1)))*pull;ty=Math.max(-1,Math.min(1,dy/(r.height/2+1)))*pull}
+        }
+      }
+      /* spring */
+      m.vx=(m.vx+(tx-m.x)*.14)*.74;m.vy=(m.vy+(ty-m.y)*.14)*.74;
+      m.x+=m.vx;m.y+=m.vy;
+      if(Math.abs(m.vx)+Math.abs(m.vy)+Math.abs(tx-m.x)+Math.abs(ty-m.y)<.15){m.x=tx;m.y=ty;m.vx=m.vy=0}else busy=true;
+      m.el.style.translate=(m.x||m.y)?m.x.toFixed(2)+'px '+m.y.toFixed(2)+'px':'';
+    });
+    if(busy)requestAnimationFrame(step);else running=false;
+  }
+  var io='IntersectionObserver' in window&&new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting)return;io.unobserve(e.target);
+    var m=items.filter(function(i){return i.el===e.target})[0];if(!m)return;
+    var r=e.target.getBoundingClientRect();
+    m.x=(r.left+r.width/2<innerWidth/2-2?-1:1)*46;m.y=26;wake();
+  })},{threshold:.15});
+  function scan(){
+    items=items.filter(function(m){return m.el.isConnected});
+    KINDS.forEach(function(k){document.querySelectorAll(k[0]).forEach(function(el){
+      if(seen.has(el))return;seen.add(el);
+      items.push({el:el,max:k[1],reach:k[2],x:0,y:0,vx:0,vy:0});
+      if(k[3]&&io)io.observe(el);
+    })});
+  }
+  function at(x,y){px=x;py=y;wake()}
+  function off(){px=py=null;wake()}
+  addEventListener('pointermove',function(e){if(e.pointerType==='mouse')at(e.clientX,e.clientY)},{passive:true});
+  document.documentElement.addEventListener('mouseleave',off);
+  addEventListener('touchstart',function(e){var t=e.touches[0];at(t.clientX,t.clientY)},{passive:true});
+  addEventListener('touchmove',off,{passive:true});
+  addEventListener('touchend',function(){setTimeout(off,160)},{passive:true});
+  addEventListener('touchcancel',off,{passive:true});
+  var timer;new MutationObserver(function(){clearTimeout(timer);timer=setTimeout(scan,200)}).observe(document.body,{childList:true,subtree:true});
+  scan();
+})();
+</script>
+
