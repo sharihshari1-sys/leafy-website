@@ -2990,4 +2990,55 @@ fetch('/api/content').then(function(r){return r.json()}).then(function(j){if(j.d
   requestAnimationFrame(draw);
 })();
 </script>
+<style id="neon-v1">
+/* ===== Dark neon theme. Delete this block to go back to the light 3D look. ===== */
+html[lang],html[lang] body{
+  --bg:#05070D;--panel:#0C121C;--panel2:#111927;--line:rgba(94,255,200,.22);
+  --leafy-bg:#05070D;--leafy-bg-2:#0A0F18;--leafy-surface:#0C121C;--leafy-text:#E8F6F1;--leafy-muted:#A9C0BA;--leafy-green:#E8F6F1;--leafy-gold-ink:#FFD98A;
+  --cream:#E8F6F1;--mute:#A9C0BA;--gold:#E9C274;--gold2:#FFD98A;--on-gold:#06120E;--head:#F2FFFA;--cap:#5EFFC8;--btn-ink:#E8F6F1;
+  --glass:rgba(16,28,40,.6);--glass-b:rgba(94,255,200,.28);--f1:rgba(255,255,255,.06);--f2:rgba(94,255,200,.08);--f3:rgba(94,255,200,.14);--ph:rgba(232,246,241,.5);
+  color-scheme:dark}
+html[lang]{background:#05070D}
+html[lang] body{background:transparent;color:var(--cream)}
+html[lang] body::before{background:#05070D}
+html[lang] body::after{background:
+  radial-gradient(34vmax 34vmax at 8% 12%,rgba(0,255,170,.20),transparent 70%),
+  radial-gradient(40vmax 40vmax at 94% 34%,rgba(0,190,255,.17),transparent 70%),
+  radial-gradient(34vmax 34vmax at 26% 76%,rgba(150,80,255,.17),transparent 70%),
+  radial-gradient(30vmax 30vmax at 82% 90%,rgba(255,60,170,.11),transparent 70%),
+  linear-gradient(rgba(94,255,200,.055) 1px,transparent 1px) 0 0/44px 44px,
+  linear-gradient(90deg,rgba(94,255,200,.055) 1px,transparent 1px) 0 0/44px 44px,
+  #05070D}
+/* surfaces */
+html[lang] body .svc>div,html[lang] body .steps li,html[lang] body .stats .w>div,html[lang] body .faq details,html[lang] body .vals>div,html[lang] body .rev,html[lang] body .tour,html[lang] body .ba,html[lang] body .card .fig,html[lang] body .studio,html[lang] body #enq,html[lang] body #enq+div,html[lang] body .dlg,html[lang] body dialog#dlg,html[lang] body .chat,html[lang] body .pv,html[lang] body .out,html[lang] body .stage,html[lang] body #studio .gs,html[lang] body #studio .gs-status,html[lang] body #studio .gs-warn{
+  background:linear-gradient(140deg,rgba(24,40,56,.72),rgba(8,14,24,.66));
+  border:1px solid rgba(94,255,200,.3);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 22px rgba(0,255,190,.10),0 22px 48px rgba(0,0,0,.55)}
+html[lang] body .steps li,html[lang] body .svc>div,html[lang] body .vals>div{border-top:2px solid #5EFFC8}
+html[lang] body dialog#dlg,html[lang] body .dlg{background:#0A111C}
+html[lang] body header.top{background:rgba(6,10,18,.82);border-bottom:1px solid rgba(94,255,200,.35);box-shadow:0 0 26px rgba(0,255,190,.14)}
+html[lang] body #studio,html[lang] body footer.foot{background:linear-gradient(160deg,rgba(10,18,30,.92),rgba(12,26,32,.86));border-block:1px solid rgba(94,255,200,.3)}
+/* headings and labels */
+html[lang] body h1,html[lang] body h2,html[lang] body h3{color:#F2FFFA}
+html[lang] body .vh h2 em{color:#5EFFC8;text-shadow:0 0 22px rgba(94,255,200,.6)}
+html[lang] body .head h2,html[lang] body #about h2{text-shadow:0 0 22px rgba(94,255,200,.4)}
+html[lang] body .cap,html[lang] body .steps span{color:#5EFFC8}
+html[lang] body .head .cap::before{background:#5EFFC8;box-shadow:0 0 8px #5EFFC8}
+html[lang] body p,html[lang] body .steps p,html[lang] body nav.main a,html[lang] body .brand{color:#C6DAD4}
+/* buttons, chips, fields */
+html[lang] body .btn:not(.solid),html[lang] body .chip,html[lang] body #studio .gs-chip{
+  background:rgba(94,255,200,.07);border:1px solid rgba(94,255,200,.5);color:#E8F6F1;box-shadow:inset 0 0 12px rgba(94,255,200,.12),0 0 12px rgba(94,255,200,.14)}
+html[lang] body .btn.solid,html[lang] body #studio .btn.solid,html[lang] body #villa .btn.solid,html[lang] body .chip[aria-pressed="true"],html[lang] body .chip[aria-selected="true"],html[lang] body #studio .gs-chip[aria-checked="true"],html[lang] body .tabs button[aria-selected="true"]{
+  background-color:#08745C;border-color:#7CFFD4;color:#fff;box-shadow:inset 0 1px 2px rgba(255,255,255,.6),0 0 20px rgba(0,255,190,.45)}
+html[lang] body input:not([type=range]):not([type=checkbox]):not([type=radio]),html[lang] body select,html[lang] body textarea,html[lang] body #studio .gs input,html[lang] body #studio .gs select,html[lang] body #studio .gs textarea{
+  background-color:rgba(255,255,255,.06);border:1px solid rgba(94,255,200,.3);color:#E8F6F1}
+html[lang] body select option{background:#0C121C;color:#E8F6F1}
+html[lang] body .card h3,html[lang] body .card p{color:#E8F6F1}
+/* Guided Start */
+html[lang] body #studio .gs{--g-bg:#0A111C;--g-bg2:#111B29;--g-surf:#101A28;--g-text:#E8F6F1;--g-green:#E8F6F1;--g-mute:#A9C0BA;--mute:#A9C0BA;--g-ink:#5EFFC8;--cap:#5EFFC8;--g-gold:#5EFFC8;--g-line:rgba(94,255,200,.24)}
+html[lang] body #studio .gs h2,html[lang] body #studio .gs h3,html[lang] body #studio .gs h4{color:#F2FFFA}
+html[lang] body #studio .gs p,html[lang] body #studio .gs li,html[lang] body #studio .gs label,html[lang] body #studio .gs b,html[lang] body #studio .gs strong{color:#D6EAE4}
+html[lang] body #studio .gs-chip[aria-checked="true"],html[lang] body #studio .gs-chip[aria-pressed="true"]{color:#fff}
+</style>
+
 
