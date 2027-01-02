@@ -55,6 +55,8 @@ header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;backgroun
 header.top .w{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem 1.5rem;padding-block:.7rem}
 .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;font-family:var(--f-d);font-size:1.6rem;letter-spacing:.14em;color:var(--gold2)}
 .brand svg{width:30px;height:30px;flex:none}
+.brand img{height:48px;width:auto;flex:none;display:block}
+@media(max-width:960px){.brand img{height:42px}}
 nav.main{display:flex;gap:1.8rem;font-size:.92rem}
 nav.main a{text-decoration:none;color:var(--cream);opacity:.8;white-space:nowrap}
 nav.main a:hover{opacity:1;color:var(--gold2)}
@@ -544,8 +546,7 @@ dialog#villaDlg{max-width:min(960px,calc(100vw - 24px));padding:0}
 <a class="skip" href="#top">Skip to content</a>
 <header class="top"><div class="w">
   <a class="brand" href="#top" aria-label="It's Leafy, home">
-    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28C4 14 12 4 28 4c0 15-9 24-24 24Z" fill="none" stroke="#C9A66B" stroke-width="1.6"/><path d="M4 28 20 12M13 19c-1-4 1-7 4-9M18 24c0-4 2-7 6-9" stroke="#C9A66B" stroke-width="1.3" fill="none"/></svg>
-    IT'S LEAFY
+    <img src="/logo.png" width="467" height="168" alt="">
   </a>
   <nav class="main" aria-label="Sections"><a href="#top">Home</a><a href="#projects">Projects</a><a href="#studio">AI Studio<span class="pill">NEW</span></a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
   <span style="display:flex;gap:.6rem;align-items:center"><button class="chip" id="langBtn" type="button" aria-label="Switch language to Malayalam">മലയാളം</button><a class="btn" href="#contact">Get in Touch &rarr;</a></span>
